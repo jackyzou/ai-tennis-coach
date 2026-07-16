@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "skills": {
+    "tennis-video-coach-report": {
+      "name": "tennis-video-coach-report",
+      "version": "1.0.0",
+      "source": "redskill",
+      "install_dir": "C:\\Users\\jiaqizou\\Downloads\\AI Tennis Coach\\skills\\tennis-video-coach-report",
+      "installed_at": "1784219596844",
+      "sha256": "83a57172785c7aa642e173ef3e6da6fc59f7d43335f6a04f2a7b276afa848d81"
+    }
+  }
+}

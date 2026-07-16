@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Node
+node_modules/
+
+# Private practice videos and generated run outputs (keep the repo about the app, not one player's data)
+tennis-practice-video/
+tennis-video-analysis/
+
+# Local scratch / screenshot generators (root-level only, NOT the scripts/ modules)
+/_*.py
+/_*.png
+**/_gallery.html
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Model cache
+*.task
