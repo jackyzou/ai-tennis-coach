@@ -4,8 +4,8 @@
 
 # 🎾 AI Tennis Coach
 
-### Turn one phone video of your practice into a talking, **bilingual** tennis coach — on the web.
-#### 把一段手机练习视频，变成会讲话的**中英双语**网球教练网页。
+### Turn one phone video of your practice into a personal AI tennis coach.
+#### 用一段手机练习视频，得到你的专属 AI 网球教练。
 
 <p>
 <a href="https://jackyzou.github.io/ai-tennis-coach/"><img alt="Live Demo" src="https://img.shields.io/badge/%F0%9F%8E%BE_Live_Demo-GitHub_Pages-1f8a63?style=for-the-badge"></a>
@@ -14,13 +14,13 @@
 
 <p>
 <img alt="Python" src="https://img.shields.io/badge/Python-3.9+-3776ab?logo=python&logoColor=white">
-<img alt="Bilingual" src="https://img.shields.io/badge/%F0%9F%8C%90-%E4%B8%AD%E6%96%87_%C2%B7_English-1f8a63">
 <img alt="MediaPipe" src="https://img.shields.io/badge/Pose-MediaPipe-0097a7">
+<img alt="OpenCV" src="https://img.shields.io/badge/Vision-OpenCV-5C3EE8?logo=opencv&logoColor=white">
 <img alt="FFmpeg" src="https://img.shields.io/badge/Video-FFmpeg-007808?logo=ffmpeg&logoColor=white">
 <img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen">
 </p>
 
-**Rally review · pose analysis · racket sweet‑spot heatmap · spin detection · NTRP rating · a gamified skill tree with EXP · progression timeline**
+**Beginner‑friendly technique review · pose estimation · racket sweet‑spot heatmap · spin analysis · rally review · slow‑motion swing breakdowns · NTRP rating · a gamified skill tree · progression over time**
 
 > 🎾 **Happy learning tennis with AI — 祝大家用 AI 快乐学网球！**
 
@@ -28,72 +28,86 @@
 
 ---
 
-## 🌐 Bilingual by design — 中文 & English side by side
+## 🎾 Everything it coaches
 
-The **same report**, one tap to switch languages. HTML has a live toggle; PDF & PNG export per language.
+Point it at a practice clip and it becomes a full coaching studio — reviewing your **technique**, tracking your **body**, mapping where the ball hits your **strings**, breaking down your **swing**, rating your **level**, and turning it all into a game you level up over time.
+
+---
+
+### 🦴 Pose estimation — see your body, joint by joint
+
+MediaPipe skeleton overlays mark shoulders, elbows, wrists, hips, knees and ankles on your key frames, so preparation, contact distance, cramping, knee bend and balance become *visible evidence* — not guesswork. Every claim in the report points at a real frame.
 
 <div align="center">
-
-**📋 Coaching report — 中文 · English**
-
-<img src="docs/screenshots/compare_report.png" alt="Report in Chinese and English" width="820" />
-
-**🏠 Training hub — 中文 · English**
-
-<img src="docs/screenshots/compare_hub.png" alt="Hub in Chinese and English" width="880" />
-
-**📈 Progression & skill tree — 中文 · English**
-
-<img src="docs/screenshots/compare_progression.png" alt="Progression in Chinese and English" width="880" />
-
+<img src="docs/screenshots/pose_estimation.jpg" alt="Pose estimation skeleton overlay" width="760" />
 </div>
 
 ---
 
-## ✨ What it does
+### 🎯 Racket hit heatmap — where the ball meets your strings
 
-<table>
-<tr>
-<td width="50%" valign="top">
+The engine detects **every ball‑strike** in the video and maps its location on the racket face, then renders a heatmap plus a **sweet‑spot hit rate**. Instantly see if your contact is centered, low, high, or scattered — and how consistent you really are.
 
-### 🗺️ Gamified skill tree
-28 milestones across 9 skill families, unlocked **automatically from your videos**, with **EXP counted from real swing reps** (every detected ball‑strike = 1 rep).
+<div align="center">
+<img src="docs/screenshots/racket_heatmap.png" alt="Racket sweet-spot heatmap" width="360" />
+</div>
 
-### 🎯 Ball‑on‑racket heatmap
-Detects each strike and maps **where the ball met the strings**, plus a sweet‑spot hit rate.
+- 🌀 **Spin analysis** — topspin / flat / slice tendency inferred from your pre‑contact swing path (low‑to‑high vs high‑to‑low).
+- 📸 Annotated **contact frames** show the estimated racket head and the ball at the moment of impact.
 
-### 🌀 Spin detection
-Topspin / flat / slice tendency from the pre‑contact swing path.
+---
 
-### 📈 Progression timeline
-NTRP rating over time — new skills are **celebrated on the session that earned them**.
+### 🌳 Gamified skill tree — level up as you play
 
-</td>
-<td width="50%" valign="top">
+A branching tennis **tech‑tree**: **28 milestones** across 9 skill families (fundamentals, forehand, backhand, serve, net, movement, spin, consistency, match play). Skills **unlock automatically** from your ratings and ball‑contact signals, and each earns **EXP counted from real swing reps** — every detected strike is a rep. Each node comes with an **illustrative diagram** so you understand *why* the skill matters and how to master it.
 
-### 🎬 Date‑grouped rally library
-Auto‑split rallies with slow‑mo, favorites, and download — grouped by date.
+<div align="center">
+<img src="docs/screenshots/skilltree_zh.png" alt="Gamified skill tree with EXP and diagrams" width="880" />
+</div>
+
+---
+
+### 📈 Progression timeline — watch yourself get better
+
+Every session's **NTRP‑style rating** is charted over time, with per‑category breakdowns. Newly‑unlocked skills are **celebrated on the session that earned them**, so momentum is visible and motivating.
+
+<div align="center">
+<img src="docs/screenshots/progression_zh.png" alt="Progression timeline" width="880" />
+</div>
+
+---
+
+### 🎬 Rally review & date‑grouped library
+
+Long footage is auto‑split into **candidate rallies** (shot / practice / rally modes). Browse them with **slow‑mo (0.5×–2×), favorites, and per‑clip download**, compile your favorites into a highlight reel, and revisit everything in a **library grouped by date**.
+
+### 🐢 Slow‑motion swing breakdowns
+
+Early / middle / late representative swings are turned into **annotated slow‑motion clips** with freeze frames, so you can compare how your technique holds up as a session goes on.
+
+### ⭐ Holistic NTRP rating
+
+A friendly **1.0–7.0 NTRP‑style level** with per‑skill scores (forehand, backhand, serve, footwork, consistency, spin, contact quality) and a plain‑language summary of your next milestone.
 
 ### 🖼️ Diagrams that teach
-Self‑contained **2D & 3D court** trajectories, **spin** side‑views, and concept sketches — so you *see* what each skill means.
 
-### 🏠 One hub
-A single landing page links every report, the timeline, the skill tree, and the rally library.
+Self‑contained **2D & 3D court** trajectories, **spin** side‑views, and concept sketches (contact point, low‑to‑high swing, split‑step footwork, unit turn, volley) — so you *see* what each skill means.
+
+### 🏠 One hub, one report
+
+A single **landing hub** links every report, the timeline, the skill tree, and the rally library. Each **coaching report** ships as HTML plus dated **PDF & PNG**, with a cover, coach summary, capture‑quality check, problem tracker, phase review, highlights, fixes, and a practice prescription. *(Reports also read in English and Chinese.)*
 
 ### 🤖 Agent‑drivable
-Packaged as an agent **skill** — an AI can run the whole pipeline from *“analyze this tennis video.”*
 
-</td>
-</tr>
-</table>
+Packaged as an agent **skill** ([`SKILL.md`](skills/tennis-video-coach-report/SKILL.md)) — an AI can run the entire pipeline from a prompt like *“analyze this tennis video.”*
 
 ---
 
 ## 🚀 How it works
 
 ```
-🎞️ frames + contact sheets ─▶ 🎬 rally split ─▶ 🦴 pose overlays ─▶ 🎯 contact heatmap + spin
-   ─▶ 🐢 slow‑mo clips ─▶ ⭐ rating + bilingual report ─▶ 🌳 unlock skills + timeline ─▶ 🏠 hub
+🎞️ frames + contact sheets ─▶ 🎬 rally split ─▶ 🦴 pose overlays ─▶ 🎯 racket heatmap + spin
+   ─▶ 🐢 slow‑mo swing clips ─▶ ⭐ NTRP rating + report ─▶ 🌳 unlock skills + progression ─▶ 🏠 hub
 ```
 
 <details>
@@ -110,8 +124,10 @@ SK=skills/tennis-video-coach-report/scripts
 RUN=tennis-video-analysis/$(date +%F)-practice
 python3 $SK/extract_tennis_frames.py   my-practice.mp4 --outdir "$RUN"
 python3 $SK/split_rallies.py           my-practice.mp4 --outdir "$RUN/rally_review" --mode auto
+python3 $SK/pose_overlay.py            "$RUN/candidate_frames/<key-frame>.jpg" --outdir "$RUN/generated_assets"
 python3 $SK/ball_contact_analysis.py   my-practice.mp4 --outdir "$RUN/ball_contact"
-# ...author analysis.json (bilingual, with rating + ball_contact) — see references/report-schema.md...
+python3 $SK/make_swing_clips.py        my-practice.mp4 --outdir "$RUN/swing_clips" --event "middle|140.5|Middle|note|cue"
+# ...author analysis.json (rating + pose_analysis + ball_contact) — see references/report-schema.md...
 python3 $SK/render_tennis_report.py "$RUN/analysis.json" --outdir "$RUN/report" \
     --pdf --png --history-dir tennis-video-analysis
 python3 $SK/build_rally_library.py tennis-video-analysis
@@ -129,16 +145,17 @@ Then open **`tennis-video-analysis/index.html`** — the hub.
 |---|---|
 | `extract_tennis_frames.py` | Frames, contact sheets, candidate key‑frames. |
 | `split_rallies.py` | Motion‑based rally segmentation + review viewer. |
-| `pose_overlay.py` | MediaPipe skeleton overlays on key frames. |
-| `ball_contact_analysis.py` | Ball‑strike detection, **racket sweet‑spot heatmap**, spin tendency. |
+| `pose_overlay.py` | **MediaPipe pose estimation** — skeleton overlays on key frames. |
+| `ball_contact_analysis.py` | **Ball‑strike detection, racket sweet‑spot heatmap, spin tendency.** |
 | `make_swing_clips.py` | Early/middle/late annotated slow‑motion clips. |
-| `render_tennis_report.py` | Bilingual report (HTML + dated PDF/PNG) + NTRP rating. |
+| `render_tennis_report.py` | Coaching report (HTML + dated PDF/PNG) + NTRP rating. |
 | `update_history.py` | Rating history, **progression timeline**, **skill‑tree unlocks + EXP**. |
+| `compile_rallies.py` | Stitch favorite rallies into one highlight video. |
 | `build_rally_library.py` | Date‑grouped rally library across all sessions. |
 | `build_hub.py` | The single landing hub. |
 | `build_site.py` | The public GitHub Pages landing/demo site. |
 | `_skilltree.py` · `_skilltree_render.py` | Milestone curriculum, unlock logic, EXP, SVG tree. |
-| `_diagrams.py` · `_ui.py` · `_i18n.py` | SVG diagrams · shared design system · bilingual helpers. |
+| `_diagrams.py` · `_ui.py` · `_i18n.py` | SVG diagrams · shared design system · language helpers. |
 
 </details>
 
@@ -195,17 +212,6 @@ Loosely aligned with the **USTA / NTRP** progression. Milestones are **sticky** 
 > Extend the curriculum by adding to `MILESTONES` in [`_skilltree.py`](skills/tennis-video-coach-report/scripts/_skilltree.py) — each has bilingual copy and a data‑driven rule.
 
 </details>
-
----
-
-## 🎾 Diagrams that teach
-
-Every diagram is **self‑contained SVG** (no external assets) — it renders identically in the web app, in PDF/PNG exports, and here on GitHub:
-
-- **2D top‑down court** with a shot trajectory (cross‑court / down‑the‑line / serve)
-- **3D perspective court** where the arc behaves by spin (topspin dips & kicks, slice floats & skids)
-- **Side‑view spin trajectories** for topspin, flat, and slice
-- **Concept sketches**: contact point out front, low‑to‑high swing, split‑step footwork, unit turn, volley…
 
 ---
 
