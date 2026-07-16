@@ -1,6 +1,6 @@
 ---
 name: tennis-video-coach-report
-description: Create shareable tennis practice video analysis reports. Use when a user provides tennis video files or key frames and asks for AI tennis coaching, beginner-friendly technique review, automatic rally segmentation, rally review/download, compiling favorite rallies into one video, skeleton/pose overlays, slow-motion swing clips, contact sheets, ball-strike / racket sweet-spot heatmaps, spin tendency analysis, tennis level (NTRP) ratings, progression timelines, bilingual (Chinese + English) HTML reports, mobile PNG reports, or PDF reports. This public skill generates standalone local artifacts only; it does not update private diaries, cloud documents, remote docs, or training ledgers.
+description: Create shareable tennis practice video analysis reports. Use when a user provides tennis video files or key frames and asks for AI tennis coaching, beginner-friendly technique review, automatic rally segmentation, rally review/download, compiling favorite rallies into one video, one-click highlight reel export, skeleton/pose overlays, slow-motion swing clips, contact sheets, ball-strike / racket sweet-spot heatmaps, spin tendency analysis, tennis level (NTRP) ratings, progression timelines, in-report export/share buttons (PNG/PDF/social share), bilingual (Chinese + English) HTML reports, mobile PNG reports, or PDF reports. This public skill generates standalone local artifacts only; it does not update private diaries, cloud documents, remote docs, or training ledgers.
 ---
 
 # Tennis Video Coach Report
@@ -147,6 +147,21 @@ Use the active Python if the packages already exist. Do not install globally unl
    - Outputs: `report/index.html` (bilingual, language toggle),
      `report/tennis-report-<YYYY-MM-DD>.html`, and dated per-language exports
      `report/tennis-report-{zh,en}-<YYYY-MM-DD>.pdf/.png`.
+   - The interactive report shows a floating **export/share toolbar** in the
+     top-left: Save PNG, Save PDF (falls back to print-to-PDF), Share (Web Share
+     API, with copy-link fallback), and — when clips exist — a Highlight reel
+     download. The toolbar is hidden from the exported PNG/PDF so shared images
+     stay clean.
+   - A **one-click highlight reel** (`report/highlight-reel.mp4`) is compiled
+     automatically from the report's clips (phase-review swing clips, any
+     per-highlight clips, and an explicit `highlight_clips` list). Pass
+     `--no-reel` to skip it. To build/refresh it on its own, or to also fold in
+     chosen rallies, run:
+     ```bash
+     python3 <skill-root>/scripts/compile_highlights.py <run-folder>/analysis.json \
+       --out <run-folder>/report/highlight-reel.mp4 \
+       --rally-index <run-folder>/rally_review/rally_index.json --rally-ids 1,3,5
+     ```
    - `--history-dir` appends this report's rating to `tennis-video-analysis/history.json`
      and regenerates `tennis-video-analysis/progression.html` (bilingual timeline).
    - If Playwright is unavailable, still deliver HTML and explain that PDF/PNG export was skipped.
@@ -334,10 +349,11 @@ Deliver these files when feasible:
 - `ball_contact/racket_heatmap.png`
 - `ball_contact/contact_frames/*.jpg`
 - `analysis.json`
-- `report/index.html` (bilingual, with language toggle)
+- `report/index.html` (bilingual, with language toggle + export/share toolbar)
 - `report/tennis-report-<YYYY-MM-DD>.html`
 - `report/tennis-report-{zh,en}-<YYYY-MM-DD>.png`
 - `report/tennis-report-{zh,en}-<YYYY-MM-DD>.pdf`
+- `report/highlight-reel.mp4` (one-click compiled highlight montage)
 - `tennis-video-analysis/history.json` (rating history)
 - `tennis-video-analysis/progression.html` (bilingual progression timeline + skill tree)
 - `tennis-video-analysis/rally_library.html` (date-grouped rally library)

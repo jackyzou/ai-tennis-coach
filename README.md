@@ -93,6 +93,10 @@ A friendly **1.0–7.0 NTRP‑style level** with per‑skill scores (forehand, b
 
 Self‑contained **2D & 3D court** trajectories, **spin** side‑views, and concept sketches (contact point, low‑to‑high swing, split‑step footwork, unit turn, volley) — so you *see* what each skill means.
 
+### 📤 Export & share in one click
+
+Every report has a floating toolbar to **Save PNG**, **Save PDF**, and **Share** (native share sheet on mobile, copy‑link fallback on desktop) — so a session goes from analysis to a social post in seconds. And a single **Highlight Reel** button downloads all your best clips stitched into one shareable montage video.
+
 ### 🏠 One hub, one report
 
 A single **landing hub** links every report, the timeline, the skill tree, and the rally library. Each **coaching report** ships as HTML plus dated **PDF & PNG**, with a cover, coach summary, capture‑quality check, problem tracker, phase review, highlights, fixes, and a practice prescription. *(Reports also read in English and Chinese.)*
@@ -148,7 +152,8 @@ Then open **`tennis-video-analysis/index.html`** — the hub.
 | `pose_overlay.py` | **MediaPipe pose estimation** — skeleton overlays on key frames. |
 | `ball_contact_analysis.py` | **Ball‑strike detection, racket sweet‑spot heatmap, spin tendency.** |
 | `make_swing_clips.py` | Early/middle/late annotated slow‑motion clips. |
-| `render_tennis_report.py` | Coaching report (HTML + dated PDF/PNG) + NTRP rating. |
+| `render_tennis_report.py` | Coaching report (HTML + dated PDF/PNG) + NTRP rating + export/share toolbar. |
+| `compile_highlights.py` | **One‑click highlight reel** — stitch all report clips into one video. |
 | `update_history.py` | Rating history, **progression timeline**, **skill‑tree unlocks + EXP**. |
 | `compile_rallies.py` | Stitch favorite rallies into one highlight video. |
 | `build_rally_library.py` | Date‑grouped rally library across all sessions. |

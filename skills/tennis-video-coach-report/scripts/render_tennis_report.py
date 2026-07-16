@@ -580,6 +580,148 @@ def build_document(data: dict, analysis_dir: Path, asset_dir: Path, today: str,
 </html>"""
 
 
+def render_actions_bar(data: dict, today: str, export_info: dict) -> str:
+    """A floating export/share toolbar (PNG / PDF / Share / Highlight reel).
+
+    Rendered once per language view so the labels + share caption follow the
+    active language automatically.
+    """
+    bars = []
+    reel = export_info.get("reel")
+    for lang in LANGS:
+        caption = tr(data.get("social_caption"), lang) or tr(data.get("one_liner"), lang) or label("share_text", lang)
+        title = tr(data.get("title"), lang) or label("report_title_default", lang)
+        reel_btn = ""
+        if reel:
+            reel_btn = (
+                f'<a class="act reel" href="{esc(reel)}" download>'
+                f'<span class="act-ic">🎬</span>{esc(label("highlight_reel", lang))}</a>'
+            )
+        bars.append(
+            f'<div class="lang-view" data-lang="{lang}">'
+            f'<div class="actions-bar" data-today="{esc(today)}" data-lang="{lang}" '
+            f'data-title="{esc(title)}" data-caption="{esc(caption)}">'
+            f'<a class="act png" data-kind="png" href="tennis-report-{lang}-{esc(today)}.png" download>'
+            f'<span class="act-ic">🖼️</span>{esc(label("export_png", lang))}</a>'
+            f'<a class="act pdf" data-kind="pdf" href="tennis-report-{lang}-{esc(today)}.pdf" download>'
+            f'<span class="act-ic">📄</span>{esc(label("export_pdf", lang))}</a>'
+            f'<button class="act share" data-kind="share" type="button">'
+            f'<span class="act-ic">🔗</span>{esc(label("share", lang))}</button>'
+            f'{reel_btn}'
+            f'</div></div>'
+        )
+    return f'<div class="actions-wrap">{"".join(bars)}</div>'
+
+
+def build_document_full(data: dict, analysis_dir: Path, asset_dir: Path, today: str,
+                        default_lang: str, export_info: dict) -> str:
+    """The shipped bilingual report: lang toggle + export/share toolbar + toast."""
+    title_zh = tr(data.get("title"), "zh") or label("report_title_default", "zh")
+    bodies = "".join(
+        f'<div class="lang-view" data-lang="{lang}"><main class="page">'
+        f'{render_body(data, lang, analysis_dir, asset_dir, today)}'
+        f'</main></div>'
+        for lang in LANGS
+    )
+    actions = render_actions_bar(data, today, export_info)
+    copied = "".join(
+        f'<span class="lang-view" data-lang="{lang}">{esc(label("link_copied", lang))}</span>'
+        for lang in LANGS
+    )
+    return f"""<!doctype html>
+<html lang="{default_lang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{esc(title_zh)}</title>
+  <style>{CSS}{ACTIONS_CSS}</style>
+</head>
+<body data-lang="{default_lang}">
+  <button class="lang-toggle" id="langToggle">EN</button>
+  {actions}
+  {bodies}
+  <div class="toast" id="toast">{copied}</div>
+  <script>{TOGGLE_JS}</script>
+  <script>{ACTIONS_JS}</script>
+</body>
+</html>"""
+
+
+ACTIONS_CSS = """
+    .actions-wrap { position: fixed; top: 14px; left: 14px; z-index: 50; }
+    .actions-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+    .act {
+      display: inline-flex; align-items: center; gap: 6px;
+      border: 1px solid rgba(8,120,79,.18); background: rgba(255,255,255,.92);
+      color: #08784f; font-weight: 800; font-size: 13px; text-decoration: none;
+      border-radius: 999px; padding: 9px 13px; cursor: pointer;
+      box-shadow: 0 6px 18px rgba(20,33,27,.12); backdrop-filter: blur(8px);
+      font-family: inherit;
+    }
+    .act:hover { background: #08784f; color: #fff; border-color: #08784f; }
+    .act .act-ic { font-size: 15px; }
+    .act.share { border-color: rgba(217,130,91,.4); color: #b5502a; }
+    .act.share:hover { background: #d9825b; color: #fff; border-color: #d9825b; }
+    .act.reel { border-color: rgba(231,181,74,.5); color: #97701a; }
+    .act.reel:hover { background: #e7b54a; color: #14211b; border-color: #e7b54a; }
+    .toast {
+      position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(20px);
+      background: #14211b; color: #fff; padding: 11px 18px; border-radius: 999px;
+      font-weight: 700; font-size: 14px; opacity: 0; pointer-events: none;
+      transition: opacity .25s ease, transform .25s ease; z-index: 60;
+      box-shadow: 0 12px 30px rgba(0,0,0,.25);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    @media print { .actions-wrap, .lang-toggle, .toast { display: none !important; } }
+    @media (max-width: 620px) {
+      .actions-wrap { top: auto; bottom: 12px; left: 12px; right: 12px; }
+      .actions-bar { justify-content: center; }
+      .lang-toggle { top: 12px; }
+    }
+"""
+
+ACTIONS_JS = """
+    (function () {
+      var body = document.body;
+      function activeBar() {
+        var lang = body.getAttribute('data-lang') || 'zh';
+        return document.querySelector('.actions-bar[data-lang="' + lang + '"]');
+      }
+      function toast() {
+        var t = document.getElementById('toast');
+        if (!t) return;
+        t.classList.add('show');
+        setTimeout(function () { t.classList.remove('show'); }, 1800);
+      }
+      document.querySelectorAll('.act.pdf').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          // If the pre-rendered PDF isn't reachable (e.g. opened as a bare file),
+          // fall back to the browser's print-to-PDF.
+          fetch(a.getAttribute('href'), { method: 'HEAD' }).then(function (r) {
+            if (!r.ok) { e.preventDefault(); window.print(); }
+          }).catch(function () { e.preventDefault(); window.print(); });
+        });
+      });
+      document.querySelectorAll('.act.share').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var bar = activeBar();
+          var title = bar ? bar.getAttribute('data-title') : document.title;
+          var caption = bar ? bar.getAttribute('data-caption') : '';
+          var url = location.href;
+          var text = caption + '\\n\\n' + url;
+          if (navigator.share) {
+            navigator.share({ title: title, text: caption, url: url }).catch(function () {});
+          } else if (navigator.clipboard) {
+            navigator.clipboard.writeText(text).then(toast).catch(function () {});
+          } else {
+            window.prompt('Copy this to share:', text);
+          }
+        });
+      });
+    })();
+"""
+
+
 def export_with_playwright(data: dict, analysis_dir: Path, asset_dir: Path, today: str,
                            outdir: Path, do_pdf: bool, do_png: bool) -> list[str]:
     exported: list[str] = []
@@ -626,6 +768,8 @@ def main() -> int:
     parser.add_argument("--default-lang", choices=list(LANGS), default=DEFAULT_LANG)
     parser.add_argument("--history-dir", type=Path, default=None,
                         help="If set, append this rating to history.json there and rebuild progression.html.")
+    parser.add_argument("--no-reel", action="store_true",
+                        help="Skip compiling the one-click highlight reel video.")
     args = parser.parse_args()
 
     analysis_path = args.analysis_json.expanduser().resolve()
@@ -639,7 +783,25 @@ def main() -> int:
     data = json.loads(analysis_path.read_text(encoding="utf-8"))
     today = data.get("date") or date.today().isoformat()
 
-    doc = build_document(data, analysis_dir, asset_dir, today, list(LANGS), args.default_lang)
+    # One-click highlight reel: compile all highlight/phase clips into one video
+    # so the report can offer a single shareable download.
+    reel_rel = None
+    if not args.no_reel:
+        try:
+            import compile_highlights
+            reel_out = outdir / "highlight-reel.mp4"
+            result = compile_highlights.build_reel(
+                analysis_path, reel_out, 720, 1280, None, [],
+            )
+            if result.get("reel"):
+                reel_rel = "highlight-reel.mp4"
+        except Exception as exc:  # pragma: no cover
+            print(f"Highlight reel skipped: {exc}", file=sys.stderr)
+
+    export_info = {"today": today, "reel": reel_rel,
+                   "has_pdf": bool(args.pdf), "has_png": bool(args.png)}
+
+    doc = build_document_full(data, analysis_dir, asset_dir, today, args.default_lang, export_info)
     index_path = outdir / "index.html"
     index_path.write_text(doc, encoding="utf-8")
     dated_path = outdir / f"tennis-report-{today}.html"
@@ -661,6 +823,7 @@ def main() -> int:
         "html": str(index_path),
         "dated_html": str(dated_path),
         "exported": exported,
+        "highlight_reel": str(outdir / "highlight-reel.mp4") if reel_rel else None,
         "history": history_result,
     }, ensure_ascii=False, indent=2))
     return 0

@@ -167,7 +167,11 @@ dated PDF/PNG. Always author both `zh` and `en` for real coaching copy. Example:
 
 - `confidence`: use `high`, `medium`, or `low`.
 - `cover_frame`: choose a good-looking frame, not necessarily the problem frame.
-- `highlights`: 1-3 items.
+- `highlights`: 1-3 items. A highlight may include an optional `"clip"` (a short
+  mp4) that will be folded into the one-click highlight reel.
+- `highlight_clips`: optional top-level list of clip paths (or `{"clip": ...}`
+  objects) to include in `report/highlight-reel.mp4`, in addition to phase clips.
+  The reel is compiled automatically by `render_tennis_report.py`.
 - `issues`: 1-3 items, but prefer one main issue for beginners.
 - `phase_review`: optional but required when the user asks for early/middle/late comparison or slow-motion clips.
 - `phase_review[].annotated_slow_clip`: use the output from `scripts/make_swing_clips.py`.

@@ -115,6 +115,13 @@ LABELS: dict[str, dict[str, str]] = {
     "quick_links": {"zh": "快速入口", "en": "Quick Links"},
     "progression_page": {"zh": "进步时间线", "en": "Progression Timeline"},
     "tier": {"zh": "阶段", "en": "Tier"},
+    "export_png": {"zh": "存图片", "en": "Save PNG"},
+    "export_pdf": {"zh": "存 PDF", "en": "Save PDF"},
+    "share": {"zh": "分享", "en": "Share"},
+    "highlight_reel": {"zh": "精选视频", "en": "Highlight reel"},
+    "share_actions": {"zh": "导出 & 分享", "en": "Export & share"},
+    "link_copied": {"zh": "链接已复制", "en": "Link copied"},
+    "share_text": {"zh": "我的 AI 网球训练报告", "en": "My AI tennis practice report"},
 }
 
 
