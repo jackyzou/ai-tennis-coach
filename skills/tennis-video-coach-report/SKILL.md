@@ -302,6 +302,11 @@ the skill tree, and the rally library, and surfaces the latest level and unlocke
 skill count. It is the one page to open or share. It is rebuilt automatically by
 step 10 (via `--history-dir`) and can be rebuilt on demand with `build_hub.py`.
 
+For public hosting, `scripts/build_site.py` writes `docs/index.html` — a
+self-contained bilingual landing/demo site (hero, features, live SVG diagrams,
+the interactive skill tree, and screenshot comparisons) with **no private video
+frames**, suitable for GitHub Pages (served from the `docs/` folder).
+
 ## Bilingual Guidance
 
 Every user-facing string in `analysis.json` may be either a plain string or an
